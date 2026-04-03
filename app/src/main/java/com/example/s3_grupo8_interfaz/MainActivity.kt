@@ -74,7 +74,7 @@ fun PaginaPrincipal() {
             onValueChange = { nombre = it },
             label = { Text("Nombre Completo", fontSize = 12.sp) },
             modifier = Modifier.fillMaxWidth(),
-            textStyle = TextStyle(fontWeight = FontWeight.Normal, fontSize = 16.sp), // Quita la negrita
+            textStyle = TextStyle(fontWeight = FontWeight.Normal, fontSize = 16.sp),
             singleLine = true
         )
 
@@ -85,7 +85,7 @@ fun PaginaPrincipal() {
             onValueChange = { fecha = it },
             label = { Text("Fecha (DD/MM/AA)", fontSize = 12.sp) },
             modifier = Modifier.fillMaxWidth(),
-            textStyle = TextStyle(fontWeight = FontWeight.Normal, fontSize = 16.sp), // Quita la negrita
+            textStyle = TextStyle(fontWeight = FontWeight.Normal, fontSize = 16.sp),
             singleLine = true
         )
 
