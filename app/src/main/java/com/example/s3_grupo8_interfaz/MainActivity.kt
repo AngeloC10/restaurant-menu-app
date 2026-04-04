@@ -184,5 +184,64 @@ fun PaginaPrincipal() {
         else if (opcion2 == "Rocoto Relleno") 10
         else 0
         val total = (cantidad1.toIntOrNull() ?: 0) * p1 + (cantidad2.toIntOrNull() ?: 0) * p2
+
+        // --- INICIO PARTE MEDALITH (Bebidas) ---
+        Spacer(Modifier.height(15.dp))
+        Text(
+            text = "Detalle de Bebidas:",
+            modifier = Modifier.fillMaxWidth(),
+            color = Color(0xFF00796B),
+            fontSize = 14.sp
+        )
+        Spacer(Modifier.height(5.dp))
+        Row(Modifier.fillMaxWidth()) {
+            Text("Bebida", Modifier.weight(1f),
+                color = Color.Gray,
+                fontSize = 11.sp)
+            Text("Cantidad", Modifier.width(90.dp),
+                color = Color.Gray,
+                fontSize = 11.sp)
+        }
+
+        var opcionBebida by remember { mutableStateOf("Bebidas 1") }
+        var cantidadBebida by remember { mutableStateOf("") }
+        var menuBebida by remember { mutableStateOf(false) }
+
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+            Box(modifier = Modifier.weight(1f)) {
+                Row(
+                    modifier = Modifier.clickable { menuBebida = true }.padding(vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(text = opcionBebida, modifier = Modifier.weight(1f), fontSize = 13.sp)
+                    Text(text = "▼", fontSize = 10.sp, color = Color.Gray)
+                }
+                DropdownMenu(expanded = menuBebida, onDismissRequest = { menuBebida = false }) {
+                    DropdownMenuItem(text = { Text("Gaseosa 1L - S/. 5.00") },
+                        onClick = { opcionBebida = "Gaseosa 1L"; menuBebida = false })
+                    DropdownMenuItem(text = { Text("Gaseosa 2L - S/. 10.00") },
+                        onClick = { opcionBebida = "Gaseosa 2L"; menuBebida = false })
+                    DropdownMenuItem(text = { Text("Agua - S/. 2.00") },
+                        onClick = { opcionBebida = "Agua"; menuBebida = false })
+                }
+            }
+            Spacer(Modifier.width(10.dp))
+            TextField(
+                value = cantidadBebida,
+                onValueChange = { cantidadBebida = it },
+                modifier = Modifier.width(90.dp).height(50.dp),
+                textStyle = TextStyle(fontSize = 15.sp, fontWeight = FontWeight.Normal),
+                singleLine = true
+            )
+        }
+
+        val pBebida = if (opcionBebida == "Gaseosa 1L") 10
+        else if (opcionBebida == "Gaseosa 2L") 5
+        else if (opcionBebida == "Agua") 8
+        else 0
+
+        val totalFinal = (cantidad1.toIntOrNull() ?: 0) * p1 +
+                (cantidad2.toIntOrNull() ?: 0) * p2 +
+                (cantidadBebida.toIntOrNull() ?: 0) * pBebida
     }
 }
