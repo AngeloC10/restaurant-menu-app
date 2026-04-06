@@ -189,7 +189,7 @@ fun PaginaPrincipal() {
         else if (opcion2 == "Aji de Gallina") 20
         else if (opcion2 == "Rocoto Relleno") 10
         else 0
-        val total = (cantidad1.toIntOrNull() ?: 0) * p1 + (cantidad2.toIntOrNull() ?: 0) * p2
+        val totalPlatos = (cantidad1.toIntOrNull() ?: 0) * p1 + (cantidad2.toIntOrNull() ?: 0) * p2
 
         // --- INICIO PARTE MEDALITH (Bebidas) ---
         Spacer(Modifier.height(15.dp))
@@ -245,9 +245,8 @@ fun PaginaPrincipal() {
         else if (opcionBebida == "Gaseosa 2L") 10
         else if (opcionBebida == "Agua") 2
         else 0
-
-        val totalFinal = (cantidad1.toIntOrNull() ?: 0) * p1 +
-                (cantidad2.toIntOrNull() ?: 0) * p2 +
+        //Calculo de total final
+        val totalFinal = totalPlatos +
                 (cantidadBebida.toIntOrNull() ?: 0) * pBebida
 
         var montoTotal by remember { mutableStateOf(0) }
