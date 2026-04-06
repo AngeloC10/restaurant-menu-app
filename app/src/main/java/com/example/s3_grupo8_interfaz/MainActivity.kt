@@ -15,6 +15,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -42,7 +43,12 @@ fun PaginaPrincipal() {
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
-            text = "GRUPO 8: TRABAJO SEMANA 3",
+            text = "GRUPO 8: TRABAJO SEMANA 3" +
+                    "\nIntegrantes\n" +
+                    "\nAngelo Ccama Condori" +
+                    "\nJorcaef Vicente Rivera Cusihuaman" +
+                    "\nMedalith Luz Muñoz Achahui" +
+                    "\nJose Leonardo Cruz Gonzales",
             color = MaterialTheme.colorScheme.tertiary,
             fontSize = 13.sp
         )
@@ -67,7 +73,7 @@ fun PaginaPrincipal() {
             color = Color(0xFF00796B),
             fontSize = 14.sp
         )
-
+        Spacer(Modifier.height(10.dp))
         var nombre by remember { mutableStateOf("") }
         TextField(
             value = nombre,
@@ -106,7 +112,7 @@ fun PaginaPrincipal() {
                 fontSize = 11.sp)
         }
 
-        var opcion1 by remember { mutableStateOf("Platos 1") }
+        var opcion1 by remember { mutableStateOf("Seleccionar Plato") }
         var cantidad1 by remember { mutableStateOf("") }
         var menu1 by remember { mutableStateOf(false) }
 
@@ -136,7 +142,7 @@ fun PaginaPrincipal() {
             )
         }
 
-        var opcion2 by remember { mutableStateOf("Platos 1") }
+        var opcion2 by remember { mutableStateOf("Seleccionar Plato") }
         var cantidad2 by remember { mutableStateOf("") }
         var menu2 by remember { mutableStateOf(false) }
 
@@ -203,7 +209,7 @@ fun PaginaPrincipal() {
                 fontSize = 11.sp)
         }
 
-        var opcionBebida by remember { mutableStateOf("Bebidas 1") }
+        var opcionBebida by remember { mutableStateOf("Seleccionar Bebida") }
         var cantidadBebida by remember { mutableStateOf("") }
         var menuBebida by remember { mutableStateOf(false) }
 
@@ -235,13 +241,46 @@ fun PaginaPrincipal() {
             )
         }
 
-        val pBebida = if (opcionBebida == "Gaseosa 1L") 10
-        else if (opcionBebida == "Gaseosa 2L") 5
-        else if (opcionBebida == "Agua") 8
+        val pBebida = if (opcionBebida == "Gaseosa 1L") 5
+        else if (opcionBebida == "Gaseosa 2L") 10
+        else if (opcionBebida == "Agua") 2
         else 0
 
         val totalFinal = (cantidad1.toIntOrNull() ?: 0) * p1 +
                 (cantidad2.toIntOrNull() ?: 0) * p2 +
                 (cantidadBebida.toIntOrNull() ?: 0) * pBebida
+
+        var montoTotal by remember { mutableStateOf(0) }
+
+        Spacer(Modifier.height(20.dp))
+
+        Text(
+            text = "Total a pagar:",
+            modifier = Modifier.fillMaxWidth(),
+            textAlign = TextAlign.Center,
+            color = Color(0xFF00796B),
+            fontSize = 14.sp,
+            fontWeight = FontWeight.Bold,
+        )
+
+        Spacer(Modifier.height(5.dp))
+
+        Text(
+            text = "S/ $montoTotal",
+            modifier = Modifier.fillMaxWidth(),
+            textAlign = TextAlign.Center,
+            color = MaterialTheme.colorScheme.primary,
+            fontSize = 20.sp,
+            fontWeight = FontWeight.Bold
+        )
+
+        Spacer(Modifier.height(15.dp))
+
+        Button(
+            onClick = { montoTotal = totalFinal },
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text(text = "Calcular monto a pagar")
+        }
     }
 }
